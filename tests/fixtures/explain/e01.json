@@ -1,0 +1,55 @@
+{
+ "name": "direct conflict with a choice",
+ "note": "a needs b = x but the user picked y. r2 is true here but adds nothing.",
+ "source": [
+  "product \"Fixture E1\" version 1",
+  "option a: bool;",
+  "option b: enum { x, y, z };",
+  "rule r1: a -> b == x;",
+  "rule r2: a -> b != z;"
+ ],
+ "choices": {
+  "b": "y"
+ },
+ "target": {
+  "option": "a",
+  "value": "true"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": [
+    "b"
+   ]
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": [
+    "b"
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r2"
+   ],
+   "choices": [
+    "b"
+   ]
+  },
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": []
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "pack clash",
+ "note": "The same part with and without a pack size.",
+ "source": [
+  "product \"BOM fixture 5\" version 1",
+  "option x: bool;",
+  "bom { part \"P\" qty 1 pack 10; part \"P\" qty 1; }"
+ ],
+ "config": {
+  "x": "false"
+ },
+ "error": "E_PACK_CLASH"
+}

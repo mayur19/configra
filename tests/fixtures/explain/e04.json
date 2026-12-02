@@ -1,0 +1,69 @@
+{
+ "name": "choice-based and rule-only explanations side by side",
+ "note": "a = k1 needs b = m1 (blocked by the choice b = m2) and c = n1 (blocked by c = n2); r3 also forbids b = m1 with c = n1, so r1, r2, r3 alone are enough too.",
+ "source": [
+  "product \"Fixture E4\" version 1",
+  "option a: enum { k1, k2, k3 };",
+  "option b: enum { m1, m2 };",
+  "option c: enum { n1, n2 };",
+  "rule r1: a == k1 -> b == m1;",
+  "rule r2: a == k1 -> c == n1;",
+  "rule r3: not (b == m1 and c == n1);"
+ ],
+ "choices": {
+  "b": "m2",
+  "c": "n2"
+ },
+ "target": {
+  "option": "a",
+  "value": "k1"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": [
+    "b"
+   ]
+  },
+  {
+   "rules": [
+    "r2"
+   ],
+   "choices": [
+    "c"
+   ]
+  },
+  {
+   "rules": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": [
+    "b",
+    "c"
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r3"
+   ],
+   "choices": [
+    "b"
+   ]
+  }
+ ]
+}

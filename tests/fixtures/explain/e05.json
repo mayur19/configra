@@ -1,0 +1,44 @@
+{
+ "name": "arithmetic bound",
+ "note": "p = 10 leaves q = 0 under r1, and r2 needs q >= 5. r3 is always true.",
+ "source": [
+  "product \"Fixture E5\" version 1",
+  "option p: int 0..10 step 5;",
+  "option q: int 0..10 step 5;",
+  "rule r1: p + q <= 10;",
+  "rule r2: q >= 5;",
+  "rule r3: p <= 10;"
+ ],
+ "choices": {},
+ "target": {
+  "option": "p",
+  "value": "10"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "choices": []
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": []
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "alternative for an option already chosen",
+ "note": "a is chosen x; asking about a = y withdraws that choice (SPEC 2.1), so the choice on a itself may not be cited.",
+ "source": [
+  "product \"Fixture E10\" version 1",
+  "option a: enum { x, y };",
+  "option b: bool;",
+  "rule r1: a == y -> b;",
+  "rule r2: not b;"
+ ],
+ "choices": {
+  "a": "x"
+ },
+ "target": {
+  "option": "a",
+  "value": "y"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [],
+ "wrong": [
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": [
+    "a"
+   ]
+  }
+ ]
+}

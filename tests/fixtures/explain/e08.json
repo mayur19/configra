@@ -1,0 +1,30 @@
+{
+ "name": "division by zero makes a rule false",
+ "note": "With d = 0 the division fails, so r1 is false whatever n is (SPEC 1.2).",
+ "source": [
+  "product \"Fixture E8\" version 1",
+  "option d: int 0..2;",
+  "option n: int 0..4 step 2;",
+  "rule r1: n / d >= 1;"
+ ],
+ "choices": {},
+ "target": {
+  "option": "d",
+  "value": "0"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [],
+ "wrong": [
+  {
+   "rules": [],
+   "choices": []
+  }
+ ]
+}

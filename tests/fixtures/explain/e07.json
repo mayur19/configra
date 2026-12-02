@@ -1,0 +1,56 @@
+{
+ "name": "equal enum options",
+ "note": "left must equal right. right is chosen red; separately r2 bans green on the right.",
+ "source": [
+  "product \"Fixture E7\" version 1",
+  "option left: enum { red, blue, green };",
+  "option right: enum { red, blue, green };",
+  "rule r1: left == right;",
+  "rule r2: right != green;"
+ ],
+ "choices": {
+  "right": "red"
+ },
+ "target": {
+  "option": "left",
+  "value": "green"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": [
+    "right"
+   ]
+  },
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": [
+    "right"
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r2"
+   ],
+   "choices": [
+    "right"
+   ]
+  }
+ ]
+}

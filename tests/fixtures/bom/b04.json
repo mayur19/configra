@@ -1,0 +1,20 @@
+{
+ "name": "byte order",
+ "note": "Digits sort before upper case, which sorts before lower case.",
+ "source": [
+  "product \"BOM fixture 4\" version 1",
+  "option on: bool;",
+  "rule must_on: on;",
+  "bom { part \"a-1\" qty 1; part \"B-2\" qty 2; part \"Z9\" qty 3; part \"10\" qty 4; part \"b-1\" qty 5 when on; }"
+ ],
+ "config": {
+  "on": "true"
+ },
+ "expected": [
+  "10 4",
+  "B-2 2",
+  "Z9 3",
+  "a-1 1",
+  "b-1 5"
+ ]
+}

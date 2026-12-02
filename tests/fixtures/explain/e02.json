@@ -1,0 +1,49 @@
+{
+ "name": "three-link chain",
+ "note": "a = p forces b into {s,t}, which forces c = v, which rules out a = p. r4 only talks about b = u.",
+ "source": [
+  "product \"Fixture E2\" version 1",
+  "option a: enum { p, q, r };",
+  "option b: enum { s, t, u };",
+  "option c: enum { v, w };",
+  "rule r1: a == p -> b in { s, t };",
+  "rule r2: b in { s, t } -> c == v;",
+  "rule r3: c == v -> a != p;",
+  "rule r4: b == u -> c == w;"
+ ],
+ "choices": {},
+ "target": {
+  "option": "a",
+  "value": "p"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "choices": []
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r1",
+    "r3"
+   ],
+   "choices": []
+  }
+ ]
+}

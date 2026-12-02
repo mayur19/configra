@@ -1,0 +1,57 @@
+{
+ "name": "count limit",
+ "note": "With b chosen, a would make two of three true (r1). Without the choice, r1 forces b and c off and r2 needs one of them on.",
+ "source": [
+  "product \"Fixture E6\" version 1",
+  "option a: bool;",
+  "option b: bool;",
+  "option c: bool;",
+  "rule r1: count(a, b, c) <= 1;",
+  "rule r2: b or c;"
+ ],
+ "choices": {
+  "b": "true"
+ },
+ "target": {
+  "option": "a",
+  "value": "true"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1"
+   ],
+   "choices": [
+    "b"
+   ]
+  },
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": [
+    "b"
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r2"
+   ],
+   "choices": [
+    "b"
+   ]
+  }
+ ]
+}

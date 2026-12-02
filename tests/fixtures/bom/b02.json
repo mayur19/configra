@@ -1,0 +1,31 @@
+{
+ "name": "nested assemblies and merging",
+ "note": "TOP x2, LEG-SET x4 each = 8 sets. Screws: 4*8 + 6*2 + 1 = 45, rounded up to 50.",
+ "source": [
+  "product \"BOM fixture 2\" version 1",
+  "option legs: int 3..4;",
+  "option wheels: bool;",
+  "bom {",
+  "  assembly \"TOP\" qty 2 {",
+  "    assembly \"LEG-SET\" qty legs {",
+  "      part \"LEG\" qty 1;",
+  "      part \"SCREW\" qty 4 pack 25;",
+  "      part \"CASTOR\" qty 1 when wheels;",
+  "    }",
+  "    part \"SCREW\" qty 6 pack 25;",
+  "  }",
+  "  part \"SCREW\" qty 1 pack 25;",
+  "}"
+ ],
+ "config": {
+  "legs": "4",
+  "wheels": "true"
+ },
+ "expected": [
+  "CASTOR 8",
+  "LEG 8",
+  "LEG-SET 8",
+  "SCREW 50",
+  "TOP 2"
+ ]
+}

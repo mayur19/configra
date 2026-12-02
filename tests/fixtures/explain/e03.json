@@ -1,0 +1,54 @@
+{
+ "name": "two independent reasons",
+ "note": "a contradicts itself through b (r1, r2) and separately through c (r3, r4). Both pairs are minimal.",
+ "source": [
+  "product \"Fixture E3\" version 1",
+  "option a: bool;",
+  "option b: bool;",
+  "option c: bool;",
+  "rule r1: a -> b;",
+  "rule r2: a -> not b;",
+  "rule r3: a -> c;",
+  "rule r4: a -> not c;"
+ ],
+ "choices": {},
+ "target": {
+  "option": "a",
+  "value": "true"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "choices": []
+  },
+  {
+   "rules": [
+    "r3",
+    "r4"
+   ],
+   "choices": []
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "choices": []
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r1",
+    "r3"
+   ],
+   "choices": []
+  }
+ ]
+}

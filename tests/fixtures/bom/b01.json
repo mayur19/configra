@@ -1,0 +1,27 @@
+{
+ "name": "frame and motor",
+ "note": "Heavy frame adds two bolts (6 -> pack of 10). Motor parts are kw / 5.",
+ "source": [
+  "product \"BOM fixture 1\" version 1",
+  "option frame: enum { compact, heavy };",
+  "option motor_kw: int 5..50 step 5;",
+  "bom {",
+  "  assembly \"ASM-1\" qty 1 {",
+  "    part \"FR-C\" qty 1 when frame == compact;",
+  "    part \"FR-H\" qty 1 when frame == heavy;",
+  "    part \"BOLT\" qty 4 + 2 * (frame == heavy) pack 10;",
+  "  }",
+  "  part \"MTR\" qty motor_kw / 5;",
+  "}"
+ ],
+ "config": {
+  "frame": "heavy",
+  "motor_kw": "20"
+ },
+ "expected": [
+  "ASM-1 1",
+  "BOLT 10",
+  "FR-H 1",
+  "MTR 4"
+ ]
+}

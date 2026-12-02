@@ -1,0 +1,23 @@
+{
+ "name": "zero quantity and skipped assembly",
+ "note": "units = 3 so B-200 is 0 and dropped; kit is off so KIT and K-1 are skipped.",
+ "source": [
+  "product \"BOM fixture 3\" version 1",
+  "option units: int 0..3;",
+  "option kit: bool;",
+  "bom {",
+  "  part \"A-100\" qty units;",
+  "  assembly \"KIT\" qty 1 when kit {",
+  "    part \"K-1\" qty 2;",
+  "  }",
+  "  part \"B-200\" qty 3 - units;",
+  "}"
+ ],
+ "config": {
+  "units": "3",
+  "kit": "false"
+ },
+ "expected": [
+  "A-100 3"
+ ]
+}

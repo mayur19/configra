@@ -1,0 +1,13 @@
+{
+ "name": "negative quantity",
+ "note": "n - 2 is -1 when n = 1.",
+ "source": [
+  "product \"BOM fixture 6\" version 1",
+  "option n: int 0..3;",
+  "bom { part \"N\" qty n - 2; }"
+ ],
+ "config": {
+  "n": "1"
+ },
+ "error": "E_NEG_QTY"
+}

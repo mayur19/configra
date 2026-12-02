@@ -1,0 +1,16 @@
+{
+ "name": "invalid configuration",
+ "note": "The configuration breaks r1, so there is no BOM.",
+ "source": [
+  "product \"BOM fixture 7\" version 1",
+  "option a: bool;",
+  "option b: bool;",
+  "rule r1: a -> b;",
+  "bom { part \"X\" qty 1; }"
+ ],
+ "config": {
+  "a": "true",
+  "b": "false"
+ },
+ "error": "E_INVALID_CONFIG"
+}

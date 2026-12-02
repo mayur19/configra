@@ -1,0 +1,13 @@
+{
+ "name": "part and assembly share a number",
+ "note": "KIT is used as both.",
+ "source": [
+  "product \"BOM fixture 8\" version 1",
+  "option a: bool;",
+  "bom { assembly \"KIT\" qty 1 { part \"S\" qty 1; } part \"KIT\" qty 1; }"
+ ],
+ "config": {
+  "a": "true"
+ },
+ "error": "E_KIND_CLASH"
+}

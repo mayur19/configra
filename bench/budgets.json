@@ -1,0 +1,22 @@
+{
+ "machine": "Linux, 4 cores, 16 GB RAM, no GPU, Node 22, Chrome with software rendering",
+ "rules": [
+  "A budget is met only when measured at its stated tier, on the stated machine, with correct answers.",
+  "Runs on a smaller tier are reported as NOT ELIGIBLE and never count as met.",
+  "p95 figures come from at least 200 samples drawn by the bench's seeded scripts."
+ ],
+ "budgets": [
+  { "id": "P01", "what": "Propagate one user choice (exact availability for every option)", "tier": "large", "metric": "p95_ms", "limit": 40 },
+  { "id": "P02", "what": "Propagate one user choice", "tier": "stress", "metric": "p95_ms", "limit": 200 },
+  { "id": "P03", "what": "Initial availability for the empty session after load", "tier": "stress", "metric": "ms", "limit": 1500 },
+  { "id": "P04", "what": "Load rule text and build a ready engine", "tier": "stress", "metric": "ms", "limit": 2500 },
+  { "id": "P05", "what": "Parse and type-check rule text", "tier": "stress", "metric": "ms", "limit": 400 },
+  { "id": "P06", "what": "Minimal explanation for one unavailable value", "tier": "large", "metric": "p95_ms", "limit": 150 },
+  { "id": "P07", "what": "Minimal explanation for one unavailable value", "tier": "stress", "metric": "p95_ms", "limit": 600 },
+  { "id": "P08", "what": "BOM for one complete configuration", "tier": "stress", "metric": "p95_ms", "limit": 60 },
+  { "id": "P09", "what": "Replay a 300-choice session from nothing", "tier": "large", "metric": "ms", "limit": 1500 },
+  { "id": "P10", "what": "Heap used after loading the engine", "tier": "stress", "metric": "MiB", "limit": 1024 },
+  { "id": "P11", "what": "Preview frame time with 2,000 primitives in Chrome", "tier": "scene-2000", "metric": "p95_ms", "limit": 16.7, "runner": "npm run preview-perf" },
+  { "id": "P12", "what": "Preview geometry update after a choice changes dimensions", "tier": "scene-2000", "metric": "p95_ms", "limit": 50, "runner": "npm run preview-perf" }
+ ]
+}

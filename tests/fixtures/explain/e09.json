@@ -1,0 +1,52 @@
+{
+ "name": "equivalence and exclusion",
+ "note": "heated needs insulated (r1), insulated rules out tropical (r3), and the user picked tropical. r2 is about arctic.",
+ "source": [
+  "product \"Fixture E9\" version 1",
+  "option heated: bool;",
+  "option insulated: bool;",
+  "option climate: enum { arctic, temperate, tropical };",
+  "rule r1: heated <-> insulated;",
+  "rule r2: climate == arctic -> heated;",
+  "rule r3: insulated -> climate not in { tropical };"
+ ],
+ "choices": {
+  "climate": "tropical"
+ },
+ "target": {
+  "option": "heated",
+  "value": "true"
+ },
+ "minimal": [
+  {
+   "rules": [
+    "r1",
+    "r3"
+   ],
+   "choices": [
+    "climate"
+   ]
+  }
+ ],
+ "notMinimal": [
+  {
+   "rules": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "choices": [
+    "climate"
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "rules": [
+    "r1",
+    "r3"
+   ],
+   "choices": []
+  }
+ ]
+}
