@@ -1,0 +1,96 @@
+# Hydrel C40 end-suction pump. A small, hand-written model used by the demo
+# server and the unit tests. All product names and part numbers are made up.
+
+product "Hydrel C40 end-suction pump" version 3
+
+option frame: enum { compact, standard, heavy } label "Frame size";
+option motor_kw: int 5..90 step 5 label "Motor power (kW)";
+option poles: enum { two, four } label "Motor poles";
+option casing: enum { cast_iron, ductile, ss316, duplex } label "Casing material";
+option impeller: enum { closed, semi_open, vortex } label "Impeller type";
+option seal: enum { packing, lip, mechanical, double_mechanical } label "Shaft seal";
+option atex: bool label "Hazardous-area build";
+option liquid: enum { water, seawater, slurry, solvent } label "Pumped liquid";
+option coating: enum { none, epoxy, rubber_lined } label "Internal coating";
+option baseplate: enum { steel, grouted, skid } label "Baseplate";
+option guard: bool label "Coupling guard";
+option sensor_pack: bool label "Vibration and temperature sensors";
+
+group "Hydraulics" { frame, casing, impeller, liquid, coating }
+group "Drive" { motor_kw, poles, seal, atex }
+group "Installation" { baseplate, guard, sensor_pack }
+
+rule compact_motor: frame == compact -> motor_kw <= 30
+    message "The compact frame takes motors up to 30 kW";
+rule heavy_frame: motor_kw >= 55 -> frame == heavy
+    message "Motors of 55 kW and above need the heavy frame";
+rule atex_seal: atex -> seal in { mechanical, double_mechanical }
+    message "Hazardous-area pumps need a mechanical seal";
+rule atex_sensors: atex -> sensor_pack
+    message "Hazardous-area pumps ship with the sensor pack";
+rule solvent_atex: liquid == solvent -> atex
+    message "Solvent service is always a hazardous-area build";
+rule seawater_casing: liquid == seawater -> casing in { ss316, duplex }
+    message "Seawater needs a stainless or duplex casing";
+rule slurry_impeller: liquid == slurry -> impeller in { semi_open, vortex };
+rule slurry_lining: liquid == slurry -> coating == rubber_lined
+    message "Slurry service needs a rubber-lined casing";
+rule lining_casing: coating == rubber_lined -> casing in { cast_iron, ductile }
+    message "Rubber lining is only offered on iron casings";
+rule duplex_coating: casing == duplex -> coating == none;
+rule packing_speed: seal == packing -> poles == four
+    message "Packed glands are not rated for two-pole speeds";
+rule vortex_frame: impeller == vortex -> frame != compact;
+rule big_skid: motor_kw >= 75 -> baseplate in { grouted, skid };
+rule guard_always: guard or frame == compact;
+rule double_seal: seal == double_mechanical -> frame != compact;
+
+default poles = four;
+default seal = mechanical;
+default guard = true;
+
+bom {
+  assembly "HC40-A-HYD" qty 1 {
+    part "HC40-CSG-CI" qty 1 when casing == cast_iron;
+    part "HC40-CSG-DI" qty 1 when casing == ductile;
+    part "HC40-CSG-SS" qty 1 when casing == ss316;
+    part "HC40-CSG-DX" qty 1 when casing == duplex;
+    part "HC40-IMP-CL" qty 1 when impeller == closed;
+    part "HC40-IMP-SO" qty 1 when impeller == semi_open;
+    part "HC40-IMP-VX" qty 1 when impeller == vortex;
+    part "HC40-LIN-EP" qty 1 when coating == epoxy;
+    part "HC40-LIN-RB" qty 1 when coating == rubber_lined;
+    part "FST-M12-040" qty 8 + 4 * (frame == heavy) pack 25;
+  }
+  assembly "HC40-A-DRV" qty 1 {
+    part "MTR-2P-KW" qty motor_kw / 5 when poles == two;
+    part "MTR-4P-KW" qty motor_kw / 5 when poles == four;
+    part "SEAL-PK" qty 1 when seal == packing;
+    part "SEAL-LP" qty 1 when seal == lip;
+    part "SEAL-ME" qty 1 when seal == mechanical;
+    part "SEAL-ME" qty 2 when seal == double_mechanical;
+    part "ATEX-KIT" qty 1 when atex;
+  }
+  assembly "HC40-A-BSE" qty 1 {
+    part "BSE-STL" qty 1 when baseplate == steel;
+    part "BSE-GRT" qty 1 when baseplate == grouted;
+    part "BSE-SKD" qty 1 when baseplate == skid;
+    part "FST-M16-080" qty 4 + 2 * (frame == heavy) pack 10;
+    part "GRD-CPL" qty 1 when guard;
+  }
+  part "SNS-PACK" qty 1 when sensor_pack;
+}
+
+shape base { box size (420 + 80 * (frame == heavy), 260, 30) at (0, 0, 15) color "#4a5560"; }
+shape casing_body {
+  cylinder radius 90 + 20 * (frame == heavy) length 160 at (-110, 0, 150) axis x color "#2f6f8f";
+}
+shape motor {
+  cylinder radius 60 + motor_kw length 180 + 2 * motor_kw at (120, 0, 140) axis x color "#a83a2c";
+}
+shape guard_cover when guard {
+  box size (80, 120, 120) at (20, 0, 140) color "#c08a2d";
+}
+shape sensors when sensor_pack {
+  box size (30, 30, 20) at (120, 0, 230 + motor_kw) color "#5b7f3a";
+}

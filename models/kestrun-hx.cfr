@@ -1,0 +1,72 @@
+# Kestrun HX tractor unit. Hand-written demo model; names are made up.
+
+product "Kestrun HX tractor unit" version 2
+
+option axles: enum { a4x2, a6x2, a6x4 } label "Axle configuration";
+option engine_kw: int 280..480 step 40 label "Engine power (kW)";
+option gearbox: enum { manual12, auto12, auto16 } label "Gearbox";
+option cab: enum { day, sleeper, high_sleeper } label "Cab";
+option fuel_litres: int 300..900 step 150 label "Fuel tank (litres)";
+option hitch: enum { fixed, sliding } label "Fifth wheel";
+option retarder: bool label "Hydraulic retarder";
+option pto: bool label "Power take-off";
+option climate: enum { temperate, arctic, desert } label "Climate package";
+option night_heater: bool label "Parking heater";
+option tyres: enum { road, mixed, offroad } label "Tyres";
+
+group "Driveline" { axles, engine_kw, gearbox, retarder, pto }
+group "Cab" { cab, climate, night_heater }
+group "Chassis" { fuel_litres, hitch, tyres }
+
+rule heavy_drive: engine_kw >= 440 -> axles == a6x4
+    message "440 kW and above is only built as 6x4";
+rule auto16_power: gearbox == auto16 -> engine_kw >= 400;
+rule manual_power: gearbox == manual12 -> engine_kw <= 360
+    message "The manual gearbox is rated to 360 kW";
+rule retarder_auto: retarder -> gearbox != manual12;
+rule pto_manual: pto -> gearbox in { manual12, auto12 }
+    message "Power take-off is not available with the 16-speed gearbox";
+rule sleeper_tank: cab == high_sleeper -> fuel_litres <= 750;
+rule small_tank: axles == a4x2 -> fuel_litres <= 600;
+rule arctic_heater: climate == arctic -> night_heater
+    message "The arctic package includes the parking heater";
+rule day_heater: cab == day -> not night_heater;
+rule offroad_axle: tyres == offroad -> axles == a6x4;
+rule sliding_long: hitch == sliding -> axles != a4x2;
+rule desert_cab: climate == desert -> cab != day;
+
+default gearbox = auto12;
+default climate = temperate;
+
+bom {
+  assembly "KHX-A-DRV" qty 1 {
+    part "ENG-KW40" qty engine_kw / 40;
+    part "GBX-M12" qty 1 when gearbox == manual12;
+    part "GBX-A12" qty 1 when gearbox == auto12;
+    part "GBX-A16" qty 1 when gearbox == auto16;
+    part "RET-HYD" qty 1 when retarder;
+    part "PTO-STD" qty 1 when pto;
+    assembly "KHX-A-AXL" qty 2 + (axles != a4x2) {
+      part "AXL-HUB" qty 2;
+      part "TYR-RD" qty 2 + 2 * (axles == a6x4) when tyres == road;
+      part "TYR-MX" qty 2 + 2 * (axles == a6x4) when tyres == mixed;
+      part "TYR-OR" qty 2 + 2 * (axles == a6x4) when tyres == offroad;
+      part "NUT-M22" qty 10 pack 50;
+    }
+  }
+  assembly "KHX-A-CAB" qty 1 {
+    part "CAB-DAY" qty 1 when cab == day;
+    part "CAB-SLP" qty 1 when cab == sleeper;
+    part "CAB-HSL" qty 1 when cab == high_sleeper;
+    part "HTR-PRK" qty 1 when night_heater;
+    part "CLM-ARC" qty 1 when climate == arctic;
+    part "CLM-DST" qty 1 when climate == desert;
+  }
+  part "TNK-150L" qty fuel_litres / 150;
+  part "FW-FIX" qty 1 when hitch == fixed;
+  part "FW-SLD" qty 1 when hitch == sliding;
+}
+
+shape chassis { box size (5200 + 1300 * (axles != a4x2), 900, 300) at (0, 0, 900) color "#2c3e50"; }
+shape cab_box { box size (2300, 2500, 1700 + 500 * (cab != day) + 300 * (cab == high_sleeper)) at (-2000, 0, 2000) color "#a83a2c"; }
+shape tank { cylinder radius 300 length fuel_litres at (0, -700, 800) axis x color "#8a8f96"; }

@@ -1,0 +1,64 @@
+# Modulor site cabin. Hand-written demo model; names are made up.
+
+product "Modulor site cabin system" version 5
+
+option length_mm: int 3000..9000 step 1500 label "Length (mm)";
+option use: enum { office, canteen, washroom, store } label "Use";
+option windows: int 0..6 label "Windows";
+option door: enum { single, double, roller } label "Door";
+option insulation: enum { basic, enhanced, arctic } label "Insulation";
+option heating: enum { none, panel, heat_pump } label "Heating";
+option plumbing: bool label "Water and drainage";
+option stackable: bool label "Stacking corners";
+option cladding: enum { steel, timber, composite } label "Cladding";
+option colour: enum { grey, white, green, sand } label "Colour";
+
+group "Layout" { length_mm, use, windows, door }
+group "Services" { insulation, heating, plumbing }
+group "Finish" { stackable, cladding, colour }
+
+rule washroom_water: use == washroom -> plumbing
+    message "Washrooms need water and drainage";
+rule canteen_water: use == canteen -> plumbing;
+rule store_door: door == roller -> use == store
+    message "Roller doors are only fitted to store units";
+rule store_windows: use == store -> windows <= 1;
+rule window_space: length_mm <= 3000 -> windows <= 2
+    message "A 3 m unit has room for two windows";
+rule arctic_heat: insulation == arctic -> heating != none;
+rule heat_pump_insulation: heating == heat_pump -> insulation != basic
+    message "Heat pumps need at least enhanced insulation";
+rule timber_stack: cladding == timber -> not stackable
+    message "Timber-clad units cannot be stacked";
+rule timber_colour: cladding == timber -> colour in { green, sand };
+rule double_door_length: door == double -> length_mm >= 6000;
+
+default colour = grey;
+default door = single;
+
+bom {
+  assembly "MDL-A-FRM" qty 1 {
+    part "FRM-MOD-1500" qty length_mm / 1500;
+    part "CRN-STK" qty 4 when stackable;
+    part "BLT-M16" qty 16 + 8 * stackable pack 50;
+  }
+  assembly "MDL-A-SKN" qty length_mm / 1500 {
+    part "CLD-STL" qty 2 when cladding == steel;
+    part "CLD-TMB" qty 2 when cladding == timber;
+    part "CLD-CMP" qty 2 when cladding == composite;
+    part "INS-BAS" qty 2 when insulation == basic;
+    part "INS-ENH" qty 2 when insulation == enhanced;
+    part "INS-ARC" qty 3 when insulation == arctic;
+  }
+  part "WIN-STD" qty windows;
+  part "DR-SGL" qty 1 when door == single;
+  part "DR-DBL" qty 1 when door == double;
+  part "DR-RLR" qty 1 when door == roller;
+  part "HTR-PNL" qty length_mm / 3000 when heating == panel;
+  part "HTR-HPU" qty 1 when heating == heat_pump;
+  part "PLB-KIT" qty 1 when plumbing;
+}
+
+shape body { box size (length_mm, 2400, 2600) at (0, 0, 1300) color "#8a8f96"; }
+shape door_panel { box size (900 + 900 * (door != single), 40, 2100) at (0, -1220, 1050) color "#4a5560"; }
+shape corners when stackable { box size (150, 150, 150) at (0, 0, 2675) color "#c08a2d"; }
