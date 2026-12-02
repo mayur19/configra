@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Configra</h1>
+  <select id="model-picker" aria-label="Product model"></select>
+  <span id="engine-note"></span>
+</header>
+<main>
+  <section id="options" aria-label="Options"></section>
+  <section id="side">
+    <canvas id="preview" width="640" height="420" aria-label="3D preview"></canvas>
+    <div id="preview-status" class="status"></div>
+    <h2>Why is this unavailable?</h2>
+    <div id="explain" class="panel muted">Pick a greyed-out value to see the reason.</div>
+    <h2>Bill of materials</h2>
+    <pre id="bom" class="panel muted">Complete the configuration to see the BOM.</pre>
+  </section>
+</main>
+<script type="module" src="dist/app.js"></script>
+</body>
+</html>
