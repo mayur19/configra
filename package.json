@@ -1,0 +1,29 @@
+{
+  "name": "configra",
+  "version": "0.1.0",
+  "description": "Product configurator with its own rule language, a constraint solver that explains itself, exact bills of materials and a 3D preview.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "test": "npm run build && node --test \"dist/tests/unit/*.test.js\"",
+    "gen": "node dist/src/gen/cli.js",
+    "conformance": "node dist/src/runners/conformance.js",
+    "explain": "node dist/src/runners/explain.js",
+    "bom": "node dist/src/runners/bom.js",
+    "bench": "node dist/src/bench/cli.js",
+    "preview-perf": "node tests/perf/preview.mjs",
+    "bars": "npm run conformance && npm run explain && npm run bom && npm run bench",
+    "serve": "node dist/src/server/main.js",
+    "clean": "rm -rf dist web/dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "playwright": "^1.45.0",
+    "typescript": "^5.6.0"
+  }
+}

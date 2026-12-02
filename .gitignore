@@ -1,0 +1,8 @@
+node_modules/
+dist/
+web/dist/
+out/
+corpus/
+*.log
+package-lock.json
+.DS_Store
